@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Dev Portfolio
 
-## Getting Started
+개인 기술 포트폴리오 웹사이트입니다. Next.js + React + Tailwind CSS로 제작된 SPA(Single Page Application)입니다.
 
-First, run the development server:
+## 🛠 기술 스택
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+| 분류 | 기술 |
+|------|------|
+| Framework | Next.js 16 (App Router) |
+| UI | React 19, Tailwind CSS v4 |
+| Language | JavaScript |
+| API | Next.js Route Handlers |
+| Deploy | Vercel |
+
+## ✨ 주요 기능
+
+- **다국어 지원** — 한국어 / 영어 / 일본어 전환 (헤더 KO / EN / JA 버튼)
+- **SPA 네비게이션** — 스크롤 기반 단일 페이지, 부드러운 앵커 이동
+- **고정 헤더** — 스크롤 시 blur 배경 적용, 모바일 햄버거 메뉴
+- **프로젝트 카드** — Claude 가격 페이지 스타일의 3열 카드 (대표작 강조)
+- **연락처 폼** — `/api/contact` POST API 연동
+
+## 📁 프로젝트 구조
+
+```
+app/
+├── api/
+│   └── contact/route.js        # 연락처 폼 API 엔드포인트
+├── components/
+│   ├── Header.js               # 고정 헤더 + 언어 전환 + 모바일 메뉴
+│   ├── Hero.js                 # 히어로 섹션
+│   ├── About.js                # 소개 + 통계 카드
+│   ├── Projects.js             # 프로젝트 카드 그리드
+│   ├── Skills.js               # 기술 스택
+│   └── Contact.js              # 연락처 폼
+├── context/
+│   └── LanguageContext.js      # 언어 상태 관리 (React Context)
+├── data/
+│   ├── projects.js             # 프로젝트 & 기술 스택 데이터 (3개 국어)
+│   └── translations.js         # UI 텍스트 번역 (ko / en / ja)
+├── globals.css
+├── layout.js
+└── page.js
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 시작하기
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+# 패키지 설치
+npm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# 개발 서버 실행
+npm run dev
+# → http://localhost:3000
 
-## Learn More
+# 프로덕션 빌드
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## ✏️ 커스터마이징
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 프로젝트 정보 수정
+`app/data/projects.js`에서 각 프로젝트의 제목, 설명, 기능 목록, GitHub/데모 링크를 수정하세요.
+모든 텍스트 필드는 `{ ko, en, ja }` 객체로 3개 국어를 지원합니다.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```js
+{
+  title: { ko: "프로젝트명", en: "Project Name", ja: "プロジェクト名" },
+  description: { ko: "...", en: "...", ja: "..." },
+  features: { ko: ["기능1"], en: ["Feature1"], ja: ["機能1"] },
+  tech: ["React", "Node.js"],   // 기술 스택은 공용
+  github: "https://github.com/...",
+  demo: "https://...",
+  featured: true,               // true = 대표 프로젝트 (강조 스타일)
+  status: "live",               // "done" | "live" | "wip"
+}
+```
 
-## Deploy on Vercel
+### UI 텍스트 수정
+`app/data/translations.js`에서 헤더, 섹션 제목, 버튼 텍스트 등을 수정하세요.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 이름 / 소개 변경
+`app/data/translations.js`의 `hero.name`, `hero.greeting` 등을 변경하거나
+`app/components/About.js`에서 직접 수정하세요.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 이메일 연동
+`app/api/contact/route.js`에 [Resend](https://resend.com) 또는 Nodemailer를 추가하면 실제 이메일 발송이 가능합니다.
+
+```js
+import { Resend } from "resend";
+const resend = new Resend(process.env.RESEND_API_KEY);
+await resend.emails.send({ from: "...", to: "...", subject: "...", text: message });
+```
+
+## 🌐 Vercel 배포
+
+```bash
+vercel --prod
+```
+
+또는 GitHub 저장소를 Vercel에 연결하면 `git push` 시 자동 배포됩니다.
